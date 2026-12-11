@@ -1,11 +1,11 @@
 from openpyxl import Workbook
 from openpyxl.styles import PatternFill, Font, Alignment
 from openpyxl.utils import get_column_letter
-def export_to_excel(students, student_file):
-    """ Export the current student list to an Excel file. """
-    if len(students) == 0:
-        print("❌ No students available.")
-        return
+import os
+def export_to_excel(students, student_file=None):
+    """Export the current student list to an Excel file."""
+    if not students:
+        raise ValueError("No students available to export.")
     wb = Workbook()
     ws = wb.active
     ws.title = "Students"
@@ -36,23 +36,20 @@ def export_to_excel(students, student_file):
             student["subject"],
             student["marks"],
             student["grade"]
-        ])
-
+        ]) 
     for column in ws.columns:
         max_length = 0
         column_letter = get_column_letter(column[0].column)
         for cell in column:
-            try:
-                if len(str(cell.value)) > max_length:
-                    max_length = len(str(cell.value))
-            except:
-                pass
+            if cell.value is not None:
+                max_length = max(max_length, len(str(cell.value)))
+
         ws.column_dimensions[column_letter].width = max_length + 4
+
     ws.freeze_panes = "A2"
-
-    excel_file = student_file.replace(".csv", ".xlsx")
-
+    if student_file:
+        excel_file = os.path.splitext(student_file)[0] + ".xlsx"
+    else:
+        excel_file = "students.xlsx"
     wb.save(excel_file)
-
-    print(f"✅ Excel file saved as '{excel_file}'")
-    print(f"✅ Excel file created successfully! to {excel_file}")
+    return excel_file

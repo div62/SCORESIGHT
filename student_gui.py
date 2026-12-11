@@ -116,7 +116,7 @@ class StudentApp(ctk.CTk):
 
         ctk.CTkButton(
             self.sidebar,
-            text="↪  Bye for now",
+            text="→  Bye for now",
             height=42,
             corner_radius=12,
             fg_color="#FFF0F3",
@@ -125,15 +125,10 @@ class StudentApp(ctk.CTk):
             font=("Arial", 13, "bold"),
             command=self.destroy
         ).pack(side="bottom", fill="x", padx=15, pady=12)
-
-    # COMMON FUNCTIONS
-
     def clear_main(self):
         if hasattr(self, "main_frame"):
             self.main_frame.destroy()
-
         self.tree = None
-
         self.main_frame = ctk.CTkFrame(
             self,
             fg_color=BG,
@@ -181,8 +176,7 @@ class StudentApp(ctk.CTk):
             return students
         try:
             with open(
-                self.student_file,
-                "r",
+                self.student_file, "r",
                 newline="",
                 encoding="utf-8"
             ) as file:
@@ -367,7 +361,6 @@ class StudentApp(ctk.CTk):
             show="headings",
             height=height
         )
-
         headings = {
             "rollno": "Roll Number",
             "name": "Student Name",
@@ -375,7 +368,6 @@ class StudentApp(ctk.CTk):
             "marks": "Marks",
             "grade": "Grade"
         }
-
         widths = {
             "rollno": 110,
             "name": 200,
@@ -383,27 +375,22 @@ class StudentApp(ctk.CTk):
             "marks": 100,
             "grade": 100
         }
-
         for column in columns:
             self.tree.heading(
                 column,
                 text=headings[column]
             )
-
             self.tree.column(
                 column,
                 width=widths[column],
                 anchor="center"
             )
-
         scrollbar = ttk.Scrollbar(
             table_frame,
             orient="vertical",
             command=self.tree.yview
         )
-
         self.tree.configure(yscrollcommand=scrollbar.set)
-
         self.tree.pack(
             side="left",
             fill="both",
@@ -411,13 +398,11 @@ class StudentApp(ctk.CTk):
             padx=10,
             pady=10
         )
-
         scrollbar.pack(
             side="right",
             fill="y",
             pady=10
         )
-
         for student in students:
             self.tree.insert(
                 "",
@@ -430,7 +415,6 @@ class StudentApp(ctk.CTk):
                     student["grade"]
                 )
             )
-
     def show_students(self):
         self.clear_main()
         self.page_title("Students", "View and manage student records")
@@ -474,7 +458,6 @@ class StudentApp(ctk.CTk):
             "Update Student" if editing else "Add Student",
             "Enter student information below"
         )
-
         form = ctk.CTkFrame(
             self.main_frame,
             fg_color=CARD,
@@ -488,9 +471,7 @@ class StudentApp(ctk.CTk):
             ("Subject", "subject"),
             ("Marks (0–100)", "marks")
         ]
-
         entries = {}
-
         for label, key in fields:
             ctk.CTkLabel(
                 form,
@@ -498,7 +479,6 @@ class StudentApp(ctk.CTk):
                 text_color=TEXT,
                 font=("Arial", 13, "bold")
             ).pack(anchor="w", padx=30, pady=(15, 5))
-
             entry = ctk.CTkEntry(
                 form,
                 height=40,
@@ -506,7 +486,6 @@ class StudentApp(ctk.CTk):
                 placeholder_text=label
             )
             entry.pack(anchor="w", padx=30)
-
             entries[key] = entry
 
             if key == "rollno":
@@ -521,7 +500,6 @@ class StudentApp(ctk.CTk):
 
             elif editing:
                 entry.insert(0, str(existing[key]))
-
         def save_student():
             name = entries["name"].get().strip()
             subject = entries["subject"].get().strip()
@@ -534,7 +512,6 @@ class StudentApp(ctk.CTk):
                     "Please fill all fields."
                 )
                 return
-
             try:
                 marks = float(marks_text)
 
@@ -547,9 +524,7 @@ class StudentApp(ctk.CTk):
                     "Marks must be between 0 and 100."
                 )
                 return
-
             students = self.load_students()
-
             if editing:
                 for student in students:
                     if student["rollno"] == rollno:
@@ -558,7 +533,6 @@ class StudentApp(ctk.CTk):
                         student["marks"] = marks
                         student["grade"] = self.calculate_grade(marks)
                         break
-
             else:
                 if any(
                     str(s["rollno"]) == rollno
@@ -569,7 +543,6 @@ class StudentApp(ctk.CTk):
                         "This roll number already exists."
                     )
                     return
-
                 new_student = {
                     "rollno": rollno,
                     "name": name,
@@ -577,20 +550,15 @@ class StudentApp(ctk.CTk):
                     "marks": marks,
                     "grade": self.calculate_grade(marks)
                 }
-
                 students.append(new_student)
-
             if self.save_students(students):
                 if not editing:
                     self.update_rollno_counter(rollno)
-
                 messagebox.showinfo(
                     "Success",
                     "Student record saved successfully!"
                 )
-
                 self.show_students()
-
         ctk.CTkButton(
             form,
             text="Update Student" if editing else "Save Student",
@@ -599,77 +567,52 @@ class StudentApp(ctk.CTk):
             fg_color=PRIMARY,
             command=save_student
         ).pack(anchor="w", padx=30, pady=25)
-
-    # SELECT STUDENT
-
     def get_selected_student(self):
         if self.tree is None:
             return None
-
         selected = self.tree.selection()
-
         if not selected:
             messagebox.showwarning(
                 "No Selection",
                 "Please select a student first."
             )
             return None
-
         values = self.tree.item(selected[0], "values")
-
         students = self.load_students()
-
         for student in students:
             if str(student["rollno"]) == str(values[0]):
                 return student
-
         return None
-
     def update_selected(self):
         student = self.get_selected_student()
-
         if student:
             self.show_student_form(student)
     def delete_selected(self):
         student = self.get_selected_student()
-
         if not student:
             return
-
         confirm = messagebox.askyesno(
             "Confirm Delete",
             f"Delete {student['name']}?"
         )
-
         if not confirm:
             return
-
         students = self.load_students()
-
         students = [
             s for s in students
             if str(s["rollno"]) != str(student["rollno"])
         ]
-
         if self.save_students(students):
-
-            # RESET ONLY WHEN ALL STUDENTS ARE DELETED
             if len(students) == 0:
                 self.update_rollno_counter(0)
-
             messagebox.showinfo(
                 "Deleted",
                 "Student deleted successfully."
             )
-
             self.show_students()
-
-    # SEARCH
-
     def show_search(self):
         self.clear_main()
         self.page_title("Search Students", "Search by name or roll number")
-
         search_entry = ctk.CTkEntry(
             self.main_frame,
             width=400,
@@ -677,34 +620,27 @@ class StudentApp(ctk.CTk):
             placeholder_text="Enter name or roll number"
         )
         search_entry.pack(anchor="w", pady=10)
-
         result_frame = ctk.CTkFrame(
             self.main_frame,
             fg_color="transparent"
         )
         result_frame.pack(fill="both", expand=True)
-
         def search_students():
             query = search_entry.get().strip().lower()
-
             if not query:
                 messagebox.showwarning(
                     "Search",
                     "Enter a name or roll number."
                 )
                 return
-
             for widget in result_frame.winfo_children():
                 widget.destroy()
-
             students = self.load_students()
-
             results = [
                 s for s in students
                 if query in str(s["name"]).lower()
                 or query in str(s["rollno"]).lower()
             ]
-
             if results:
                 self.create_search_table(result_frame, results)
             else:
@@ -721,23 +657,18 @@ class StudentApp(ctk.CTk):
             fg_color=PRIMARY,
             command=search_students
         ).pack(anchor="w", pady=10)
-
     def create_search_table(self, parent, students):
         columns = ("rollno", "name", "subject", "marks", "grade")
-
         tree = ttk.Treeview(
             parent,
             columns=columns,
             show="headings",
             height=15
         )
-
         for column in columns:
             tree.heading(column, text=column.title())
             tree.column(column, anchor="center", width=150)
-
         tree.pack(fill="both", expand=True)
-
         for student in students:
             tree.insert(
                 "",
@@ -750,17 +681,11 @@ class StudentApp(ctk.CTk):
                     student["grade"]
                 )
             )
-
-    # ANALYTICS
-
     def show_analytics(self):
         self.clear_main()
         self.page_title("Analytics", "Student performance overview")
-
         students = self.load_students()
-
         total = len(students)
-
         if total == 0:
             ctk.CTkLabel(
                 self.main_frame,
@@ -769,20 +694,15 @@ class StudentApp(ctk.CTk):
                 font=("Arial", 16)
             ).pack(pady=30)
             return
-
         marks = [float(s["marks"]) for s in students]
-
         average = sum(marks) / total
         highest = max(marks)
         lowest = min(marks)
-
         passed = sum(
             1 for mark in marks
             if mark >= PASSING_MARKS
         )
-
         failed = total - passed
-
         statistics = [
             ("Total Students", total),
             ("Average Marks", f"{average:.2f}"),
@@ -791,7 +711,6 @@ class StudentApp(ctk.CTk):
             ("Passed", passed),
             ("Failed", failed)
         ]
-
         for title, value in statistics:
             card = ctk.CTkFrame(
                 self.main_frame,
@@ -799,7 +718,6 @@ class StudentApp(ctk.CTk):
                 corner_radius=10
             )
             card.pack(fill="x", pady=6)
-
             ctk.CTkLabel(
                 card,
                 text=f"{title}:  {value}",
@@ -808,9 +726,10 @@ class StudentApp(ctk.CTk):
             ).pack(anchor="w", padx=20, pady=15)
 
     def show_reports(self):
+        for widget in self.main_frame.winfo_children():
+            widget.destroy()
         self.clear_main()
         self.page_title("Reports", "Export student records")
-
         ctk.CTkLabel(
             self.main_frame,
             text="Generate student reports in Excel or PDF format.",
@@ -821,6 +740,7 @@ class StudentApp(ctk.CTk):
         def export_excel():
             try:
                 from excel_export import export_to_excel
+
                 students = self.load_students()
 
                 if not students:
@@ -830,13 +750,12 @@ class StudentApp(ctk.CTk):
                     )
                     return
 
-                export_to_excel(students)
+                excel_file = export_to_excel(students)
 
                 messagebox.showinfo(
                     "Success",
-                    "Excel report exported successfully."
+                    f"Excel report exported successfully!\n{excel_file}"
                 )
-
             except Exception as error:
                 messagebox.showerror(
                     "Export Error",
@@ -851,6 +770,43 @@ class StudentApp(ctk.CTk):
             fg_color=GREEN,
             command=export_excel
         ).pack(anchor="w", pady=15)
+
+        ctk.CTkButton(
+            self.main_frame,
+            text="Export PDF",
+            width=200,
+            height=42,
+            fg_color="#C0392B",
+            hover_color="#922B21",
+            command=self.export_pdf
+        ).pack(anchor="w", pady=15)
+
+    def export_pdf(self):
+        try:
+            from pdf_export import export_to_pdf
+
+            students = self.load_students()
+
+            if not students:
+                messagebox.showwarning(
+                    "No Data",
+                    "No student records to export."
+                )
+                return
+
+            export_to_pdf(students)
+
+            messagebox.showinfo(
+                "Success",
+                "PDF report exported successfully!"
+            )
+
+        except Exception as error:
+            messagebox.showerror(
+                "PDF Export Error",
+                str(error)
+            )
+
 
 if __name__ == "__main__":
     app = StudentApp()
