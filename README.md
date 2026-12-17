@@ -1,4 +1,4 @@
-# 🎓 Student Management System
+#  Student Management System
 
 A Python-based Student Management System designed to simplify student record management through an interactive graphical interface and a command-line interface.
 
@@ -6,13 +6,13 @@ The project provides features for managing student information, performing CRUD 
 
 ---
 
-## 📌 Project Overview
+##  Project Overview
 
 The Student Management System is developed to make student record management easier, more organized and efficient.
 
 It allows users to add, view, search, update and delete student records while providing statistical insights into academic performance.
 
-## ✨ Features
+##  Features
 
 - **Student Management:** Create and manage student records.
 - **Add Students:** Store student names, roll numbers, subjects and marks.
@@ -29,7 +29,7 @@ It allows users to add, view, search, update and delete student records while pr
 - **PDF Export:** Generate PDF reports.
 - **GUI & CLI:** Supports both graphical and command-line interfaces.
 
-## 🏗️ Project Architecture
+##  Project Architecture
 
 The following diagram illustrates the architecture and relationships between the different components of the project.
 
@@ -117,7 +117,7 @@ class node_excel_export,node_pdf_export,node_excel_file,node_pdf_report,node_gui
 ![Student Records](screenshots/records.png)
 -->
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -130,7 +130,7 @@ class node_excel_export,node_pdf_export,node_excel_file,node_pdf_report,node_gui
 | ReportLab | PDF report generation |
 | CSV | Data storage |
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 student-management-system/
@@ -148,9 +148,7 @@ student-management-system/
 └── README.md
 ```
 
-*Note: The project structure above is illustrative. Update it to match the actual files in your repository.*
-
-## ⚙️ Installation & Setup
+##  Installation & Setup
 
 ### 1. Clone the repository
 
@@ -184,7 +182,7 @@ python student_gui.py
 python main.py
 ```
 
-## 📊 Data Management & Reports
+##  Data Management & Reports
 
 The application provides useful tools to analyse student performance and maintain academic records.
 
@@ -195,7 +193,7 @@ Users can generate and export reports in:
 
 These reports help organize and review student information efficiently.
 
-## 🎯 Learning Outcomes
+##  Learning Outcomes
 
 Through this project, I explored and implemented:
 
@@ -207,7 +205,7 @@ Through this project, I explored and implemented:
 - Excel and PDF report generation.
 - Application structure and modular programming.
 
-## 🚀 Future Improvements
+##  Future Improvements
 
 - Database integration using SQLite or MySQL.
 - Student login and authentication.
@@ -215,7 +213,7 @@ Through this project, I explored and implemented:
 - Advanced performance analytics.
 - Automated report generation.
 
-## 👩‍💻 Developer
+##  Developer
 
 **Divyansha Sharma**
 
@@ -224,6 +222,6 @@ Through this project, I explored and implemented:
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star!
+ If you find this project useful, consider giving the repository a star!
 
-**Built with Python ❤️**
+**Built with Python **
