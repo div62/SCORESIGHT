@@ -1,5 +1,4 @@
-#  Student Management System
-
+#  SCORESIGHT: STUDENT PERFORMANCE ANALYTIC
 A Python-based Student Management System designed to simplify student record management through an interactive graphical interface and a command-line interface.
 
 The project provides features for managing student information, performing CRUD operations, calculating grades, analysing academic performance, visualizing data and exporting reports in Excel and PDF formats.

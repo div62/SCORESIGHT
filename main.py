@@ -38,7 +38,7 @@ def calculate_grade(marks):
 
 while True:
 
-    print("\n===== STUDENT MANAGEMENT SYSTEM =====")
+    print("\n ~ SCORESIGHT: STUDENT PERFORMANCE ANALYTIC ")
     print("1️⃣ Create New Student List")
     print("2️⃣ Open Existing Student List")
     print("3️⃣ Add Student")
@@ -49,10 +49,10 @@ while True:
     print("8️⃣ Student Statistics")
     print("9️⃣ Subject Statistics")
     print("🔟 Graphs")
-    print("1️⃣1️⃣sort & filter students")
-    print("1️⃣2️⃣Export Current List to Excel ")
-    print("1️⃣3️⃣ Export Current List to PDF")  
-    print("1️⃣4️⃣Exit")
+    print("1️⃣ 1️⃣ sort & filter students")
+    print("1️⃣ 2️⃣ Export Current List to Excel ")
+    print("1️⃣ 3️⃣ Export Current List to PDF")  
+    print("1️⃣ 4️⃣ Exit")
     choice = input("Enter your choice: ")
     if choice == "1":
         list_name = input("📁 Enter new student list name: ").strip()
